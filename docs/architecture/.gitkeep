@@ -1,0 +1,110 @@
+Phase 1 — Basic Monolith
+Created Spring Boot Project
+Created the Food Delivery System using Spring Boot.
+Used Java 21 and Spring Boot 3.5.6.
+Implemented Monolithic Architecture
+All application modules are part of one Spring Boot application.
+Controller, service, repository, and database layers are managed within the same application.
+
+Implemented Layered Architecture
+
+Followed the structure:
+Controller → Service → Repository → Database
+Configured PostgreSQL Database
+Created the food_delivery PostgreSQL database.
+Configured Spring Boot to connect with PostgreSQL.
+Configured JPA and Hibernate
+Added Spring Data JPA.
+Used Hibernate as the ORM framework.
+Enabled automatic database table creation/update during development.
+Created Entity Layer
+Created JPA entities to represent database tables.
+Started with the User entity.
+Created Repository Layer
+Created repositories using JpaRepository.
+Added database operations such as saving and retrieving users.
+Added email-existence checking using existsByEmail().
+Created DTO Layer
+Created UserRequest for incoming API data.
+Created UserResponse for API responses.
+Kept API models separate from database entities.
+Implemented User Module
+Added user creation functionality.
+Added user retrieval functionality.
+Created REST APIs
+POST /api/users — Create a new user.
+GET /api/users/{id} — Get user details by ID.
+Added Request Validation
+Used Jakarta Validation.
+Added validation for:
+Name
+Email
+Phone
+Added email format validation using @Email.
+Added Duplicate User Validation
+Checked whether the email already exists before creating a user.
+Prevented duplicate users with the same email.
+Implemented Exception Handling
+Created GlobalExceptionHandler.
+Added centralized handling for application errors.
+Handled:
+Resource not found
+Validation errors
+Invalid arguments
+Created Standard Error Response
+Added a common ErrorResponse structure containing:
+Timestamp
+HTTP status
+Error message
+Request path
+Added Transaction Management
+Used @Transactional for database write operations.
+Used @Transactional(readOnly = true) for read operations.
+Added Spring Boot Actuator
+Added application health monitoring.
+Exposed:
+/actuator/health
+/actuator/info
+Added Environment Configuration
+Prepared separate configuration files for:
+Development
+Testing
+Production
+Established Basic API Flow
+Client
+   ↓
+Controller
+   ↓
+Validation
+   ↓
+Service
+   ↓
+Repository
+   ↓
+Hibernate/JPA
+   ↓
+PostgreSQL
+Established Initial System Design Foundation
+Introduced separation of responsibilities.
+Created a structure that can be extended as the system grows.
+Prepared the application for future scaling phases.
+Prepared for Future System Design Phases
+Phase 1 provides the foundation for:
+Database scaling
+Redis caching
+Kafka messaging
+High availability
+Microservices
+Distributed systems
+Production/DevOps
+
+Phase 1 Result
+Basic Food Delivery System
+        ↓
+Spring Boot Monolith
+        ↓
+REST APIs
+        ↓
+Layered Architecture
+        ↓
+PostgreSQL
